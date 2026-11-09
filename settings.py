@@ -28,6 +28,8 @@ PINK        = (255, 192, 203)
 GOLD        = (255, 215, 0)
 
 # player settings
+PLAYER_ACC = 2
+PLAYER_FRIC  = -0.1
 PLAYER_SPEED = 0.0001
 PLAYER_FRIC = -0.1
 PLAYER_COLLISION_BUFFER = -5

@@ -54,7 +54,8 @@ class Player(Sprite):
         self.last_update = 0
         self.jumping = False
         self.moving = False
-        self.coins = 0
+        self.cofric = PLAYER_FRIC
+        self.blocks = 0
         print("player instance created")
         self.load_images()
     # gets player input
@@ -63,18 +64,18 @@ class Player(Sprite):
         keys = pg.key.get_pressed()
         if keys[pg.K_a]:
             # self.vel.x = -PLAYER_SPEED
-            self.acc.x = -5
+            self.acc.x = -PLAYER_ACC
         if keys[pg.K_d]:
             # self.vel.x = PLAYER_SPEED
-            self.acc.x = 5
+            self.acc.x = PLAYER_ACC
         if keys[pg.K_w]:
             # self.vel.y = -PLAYER_SPEED
-            self.acc.y = -5
+            self.acc.y = -PLAYER_ACC
         if keys[pg.K_s]:
-            # self.vel.y = PLAYER_SPEEDself.acc.x = 5
-            self.acc.y = 5
-        if self.vel.x != 0 and self.vel.y != 0:
-            self.vel *= 0.7071
+            # yeah its cooked
+            self.acc.y = PLAYER_ACC
+        # if self.vel.x != 0 and self.vel.y != 0:
+        #     self.vel *= 0.7071
     def jump(self):
         pass
     def load_images(self):
@@ -99,20 +100,29 @@ class Player(Sprite):
                 self.rect = self.image.get_rect()
                 self.rect.bottom = bottom
 
+    #used to follow the player with the camera
+    def follow(self):
+        offset_x = self.vel.x - (WIDTH / 2)
+        offset_y = self.vel.y - (HEIGHT / 2)
+        self.screen = pg.display.set_mode((offset_x, offset_y))
 
     def update(self):
-        self.acc = vec(0,9.8)
+        self.animate()
+        self.acc = vec(0,1)
+        # self.last_update = now
+        
         self.get_keys()
-        self.acc.x += self.vel.x * PLAYER_FRIC
-        self.acc.y += self.vel.y * PLAYER_FRIC
+        self.acc.x += self.vel.x
+        self.acc.y += self.vel.y 
         self.vel += self.acc
+        
 
 
  # ILL FIGURE WHATEvere this is out lareter
         # self.rect.center = self.pos
-        self.pos += self.vel * self.game.dt + 0.5 *self.acc
+        # self.pos += self.vel * self.game.dt + 0.5 *self.acc
         # self.pos += self.vel +0.5 * self.acc
-        # tile.hits = pg.sprite.spritecollide*self,self.game.all_tiles, False)
+        # tile.hits = pg.sprite.spritecollide*self,self.game.all_tiles, False
         # if tile_hits:
         #     if tile_hits[0].variant == "ice":
         #         self.cofric += .05
@@ -122,9 +132,9 @@ class Player(Sprite):
         self.rect.center = self.pos
         # self.pos += self.vel * self.game.dt
         self.pos += self.vel + 0.5 * self.acc
-        hits = pg.sprite.spritecollide(self, self.game.all_coins, True)
+        hits = pg.sprite.spritecollide(self, self.game.all_blocks, True)
         if hits:
-            self.coins += 1
+            self.blocks += 1
             self.game.score += 1
             self.game.pickup_snd.play()
             # print(f"I have {self.coins} coins")
@@ -221,7 +231,6 @@ class Particle(Sprite):
             print(str(len(self.game.all_particles)))
         self.rect.x = self.pos.x
         self.rect.y = self.pos.y
-
    
 class Wall(Sprite):
     def __init__(self, game, x, y):
@@ -236,15 +245,15 @@ class Wall(Sprite):
         self.rect.center = self.pos
 
     # new object type Wall that is green
-class Coin(Sprite):
+class Block(Sprite):
     def __init__(self, game, x, y):
-        self.groups = game.all_sprites, game.all_coins
+        self.groups = game.all_sprites, game.all_blocks
         Sprite.__init__(self, self.groups)
         self.game = game
-        self.image = pg.Surface((TILESIZE, TILESIZE))
-        pg.draw.circle(self.image, GOLD, (TILESIZE/2, TILESIZE/2), TILESIZE/2)
-        # pg.draw.ellipse(self.image, GOLD, (TILESIZE/2, TILESIZE/2), TILESIZE/2)
+        self.spritesheet = Spritesheet(path.join(self.game.img_dir, "block.png"))
+        self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
         self.image.set_colorkey(BLACK)
+        self.rect = self.image.get_rect()
         # self.image.fill(GOLD)
         self.rect = self.image.get_rect()
         self.vel = vec(0,0) 

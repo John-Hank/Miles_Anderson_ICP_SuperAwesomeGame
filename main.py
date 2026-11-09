@@ -8,10 +8,10 @@
 # Output - Draw new frames pixels, sounds, haptics (senses)
 # (Store)
 
-# GOALS:
-# RULES:
-# FEEDBACK
-# FREEDOM: 
+# GOALS: mining game, you upgrade gears and finish index of ores
+# RULES: mine forever
+# FEEDBACK rare ores and sounds and shaking of screen
+# FREEDOM: mining and upgrading pickaxe
 
 import pygame as pg
 from os import path
@@ -41,7 +41,7 @@ class Game:
         self.img_dir = path.join(self.game_dir, 'images')
         ################# sound handling ####################
         self.snd_dir = path.join(self.game_dir, 'sounds')
-        self.pickup_snd = pg.mixer.Sound(path.join(self.snd_dir, "coin_pickup.mp3"))
+        self.pickup_snd = pg.mixer.Sound(path.join(self.snd_dir, "block_pickup.mp3"))
 
         self.map = Map(path.join(self.game_dir, map))
 
@@ -67,9 +67,9 @@ class Game:
         self.all_sprites = pg.sprite.Group()
         self.all_walls = pg.sprite.Group()
         self.all_mobs = pg.sprite.Group()
-        self.all_coins = pg.sprite.Group()
+        self.all_blocks = pg.sprite.Group()
         self.all_particles = pg.sprite.Group()
-        # instantiate player here
+        # instantiate player here 
         
         print(self.map.data)
         for row, tiles in enumerate(self.map.data):
@@ -79,7 +79,7 @@ class Game:
                 if tile == 'M':
                     Mob(self, col, row)
                 if tile == 'C':
-                    Coin(self, col, row)
+                    Block(self, col, row)
         for row, tiles in enumerate(self.map.data):
             for col, tile in enumerate(tiles):
                 if tile == 'P':
@@ -120,7 +120,7 @@ class Game:
         self.screen.fill(BLUE)
         self.all_sprites.draw(self.screen)
         self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
-        self.draw_text(f"Coins:{self.player.coins} ", 24, WHITE, WIDTH/2, HEIGHT/9)
+        self.draw_text(f"Blocks:{self.player.blocks} ", 24, WHITE, WIDTH/2, HEIGHT/9)
         pg.display.flip()
 
 if __name__ == "__main__":
