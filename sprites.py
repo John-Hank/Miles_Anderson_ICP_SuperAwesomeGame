@@ -102,9 +102,12 @@ class Player(Sprite):
 
     #used to follow the player with the camera
     def follow(self):
-        offset_x = self.vel.x - (WIDTH / 2)
-        offset_y = self.vel.y - (HEIGHT / 2)
-        self.screen = pg.display.set_mode((offset_x, offset_y))
+        camera_x = self.vel.x - (WIDTH / 2)
+        camera_y = self.vel.y - (HEIGHT / 2)
+        self.screen = pg.display.set_mode((camera_x, camera_y))
+
+    def center_cam(self, target):
+        
 
     def update(self):
         self.animate()
