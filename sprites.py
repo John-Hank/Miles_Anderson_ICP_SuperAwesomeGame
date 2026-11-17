@@ -4,6 +4,8 @@ from settings import *
 from utils import *
 from os import path
 from random import *
+# from main import __init__
+
 
 vec = pg.math.Vector2
 
@@ -76,6 +78,9 @@ class Player(Sprite):
             self.acc.y = PLAYER_ACC
         # if self.vel.x != 0 and self.vel.y != 0:
         #     self.vel *= 0.7071
+        if keys[pg.K_0]:
+            pg.draw.circle(self.screen, GRAY, (WIDTH/2,HEIGHT/2), 100, 10)
+
     def jump(self):
         pass
     def load_images(self):
@@ -101,14 +106,14 @@ class Player(Sprite):
                 self.rect.bottom = bottom
 
     #used to follow the player with the camera
-    def follow(self):
-        camera_x = self.vel.x - (WIDTH / 2)
-        camera_y = self.vel.y - (HEIGHT / 2)
-        self.screen = pg.display.set_mode((camera_x, camera_y))
+    # def cam_offset(self):
+    #     camera_x = self.vel.x - (WIDTH / 2)
+    #     camera_y = self.vel.y - (HEIGHT / 2)
+    #     self.screen = pg.display.set_mode((camera_x, camera_y))
 
-    def center_cam(self, target):
+    
+
         
-
     def update(self):
         self.animate()
         self.acc = vec(0,1)
