@@ -62,6 +62,7 @@ class Player(Sprite):
         self.load_images()
     # gets player input
     def get_keys(self):
+        
         self.vel = vec(0, 0)
         keys = pg.key.get_pressed()
         if keys[pg.K_a]:
@@ -79,7 +80,10 @@ class Player(Sprite):
         # if self.vel.x != 0 and self.vel.y != 0:
         #     self.vel *= 0.7071
         if keys[pg.K_0]:
-            pg.draw.circle(self.screen, GRAY, (WIDTH/2,HEIGHT/2), 100, 10)
+                        
+                        screen = pg.display.set_mode((WIDTH, HEIGHT))
+                        print("test")
+                        pg.draw.circle(screen, GRAY, (WIDTH/2,HEIGHT/2), 100, 10)
 
     def jump(self):
         pass
@@ -116,7 +120,7 @@ class Player(Sprite):
         
     def update(self):
         self.animate()
-        self.acc = vec(0,1)
+        self.acc = vec(0,0)
         # self.last_update = now
         
         self.get_keys()

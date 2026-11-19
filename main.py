@@ -34,6 +34,7 @@ class Game:
         self.playing = True
         self.score = 0
         self.highscore = 0
+    
 
     def load_data(self, map):
         self.game_dir = path.dirname(__file__)
