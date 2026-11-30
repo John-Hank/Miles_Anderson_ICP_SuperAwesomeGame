@@ -70,8 +70,15 @@ class Game:
         self.all_mobs = pg.sprite.Group()
         self.all_blocks = pg.sprite.Group()
         self.all_particles = pg.sprite.Group()
-        # instantiate player here 
-        
+        self.reset_tilemap()
+
+    def reset_tilemap(self):
+        self.all_sprites.empty()
+        self.all_walls.empty()
+        self.all_mobs.empty()
+        self.all_blocks.empty()
+        self.all_particles.empty()
+
         print(self.map.data)
         for row, tiles in enumerate(self.map.data):
             for col, tile in enumerate(tiles):
@@ -85,8 +92,7 @@ class Game:
             for col, tile in enumerate(tiles):
                 if tile == 'P':
                     self.player = Player(self, col, row)
-        pg.mixer.music.load(path.join(self.snd_dir, "background_music.ogg"))
-        pg.mixer.music.play(loops=-1)
+
     def run(self):
         while self.running:
             # sets the delta time property and runs the tick function at FPS/1000
@@ -97,10 +103,12 @@ class Game:
     
     def events(self):
         for event in pg.event.get():
+            if event.type == pg.KEYDOWN and event.key == pg.K_r:
+                self.reset_tilemap()
             if event.type == pg.QUIT:
-                if self.score > self.highscore:
+                if self.score + self.highscore > self.highscore:
                     with open(path.join(self.game_dir, self.game_save_file), 'w') as f:
-                        f.write(str(self.score))
+                        f.write(str(self.score + self.highscore))
                 if self.playing:
                     self.playing = False
                 self.running = False
@@ -121,7 +129,8 @@ class Game:
         self.screen.fill(BLUE)
         self.all_sprites.draw(self.screen)
         self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
-        self.draw_text(f"Blocks:{self.player.blocks} ", 24, WHITE, WIDTH/2, HEIGHT/9)
+        self.draw_text("Press R to reset the mine", 20, WHITE, WIDTH/2, HEIGHT/4 + 30)
+        self.draw_text(f"Blocks:{self.highscore + self.score} ", 24, WHITE, WIDTH/2, HEIGHT/9)
         pg.display.flip()
 
 if __name__ == "__main__":
