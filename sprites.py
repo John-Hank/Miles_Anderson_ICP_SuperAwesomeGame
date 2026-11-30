@@ -42,6 +42,7 @@ class Player(Sprite):
         self.groups = game.all_sprites
         Sprite.__init__(self, self.groups)
         self.game = game
+        #making player icon
         self.spritesheet = Spritesheet(path.join(self.game.img_dir, "sprite_sheet.png"))
         self.image = pg.Surface((TILESIZE, TILESIZE))
         self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
@@ -62,31 +63,25 @@ class Player(Sprite):
         self.load_images()
     # gets player input
     def get_keys(self):
-        
+        #gets keys from player and such
         self.vel = vec(0, 0)
         keys = pg.key.get_pressed()
         if keys[pg.K_a]:
-            # self.vel.x = -PLAYER_SPEED
             self.acc.x = -PLAYER_ACC
         if keys[pg.K_d]:
-            # self.vel.x = PLAYER_SPEED
             self.acc.x = PLAYER_ACC
         if keys[pg.K_w]:
-            # self.vel.y = -PLAYER_SPEED
             self.acc.y = -PLAYER_ACC
         if keys[pg.K_s]:
-            # yeah its cooked
             self.acc.y = PLAYER_ACC
-        # if self.vel.x != 0 and self.vel.y != 0:
-        #     self.vel *= 0.7071
+
         if keys[pg.K_0]:
                         
                         screen = pg.display.set_mode((WIDTH, HEIGHT))
                         print("test")
                         pg.draw.circle(screen, GRAY, (WIDTH/2,HEIGHT/2), 100, 10)
 
-    def jump(self):
-        pass
+
     def load_images(self):
         self.idle_frames = [self.spritesheet.get_image(0,0, TILESIZE,TILESIZE), self.spritesheet.get_image(32,0, TILESIZE,TILESIZE)]
     def animate(self):
@@ -109,47 +104,27 @@ class Player(Sprite):
                 self.rect = self.image.get_rect()
                 self.rect.bottom = bottom
 
-    #used to follow the player with the camera
-    # def cam_offset(self):
-    #     camera_x = self.vel.x - (WIDTH / 2)
-    #     camera_y = self.vel.y - (HEIGHT / 2)
-    #     self.screen = pg.display.set_mode((camera_x, camera_y))
-
-    
-
         
     def update(self):
         self.animate()
         self.acc = vec(0,0)
-        # self.last_update = now
         
         self.get_keys()
         self.acc.x += self.vel.x
         self.acc.y += self.vel.y 
         self.vel += self.acc
-        
 
-
- # ILL FIGURE WHATEvere this is out lareter
-        # self.rect.center = self.pos
-        # self.pos += self.vel * self.game.dt + 0.5 *self.acc
-        # self.pos += self.vel +0.5 * self.acc
-        # tile.hits = pg.sprite.spritecollide*self,self.game.all_tiles, False
-        # if tile_hits:
-        #     if tile_hits[0].variant == "ice":
-        #         self.cofric += .05
 
 
 
         self.rect.center = self.pos
-        # self.pos += self.vel * self.game.dt
         self.pos += self.vel + 0.5 * self.acc
         hits = pg.sprite.spritecollide(self, self.game.all_blocks, True)
         if hits:
             self.blocks += 1
             self.game.score += 1
             self.game.pickup_snd.play()
-            # print(f"I have {self.coins} coins")
+ 
 
         self.hit_rect.centerx = self.pos.x
         collide_with_walls(self, self.game.all_walls, 'x')
@@ -217,23 +192,23 @@ class Mob(Sprite):
         collide_with_walls(self, self.game.all_walls, 'y')
         self.rect.center = self.hit_rect.center
 
-class Particle(Sprite):
-    def __init__(self,game,x,y):
-        self.groups = game.all_sprites, game.all_particles
-        Sprite.__init__(self, self.groups)
-        self.game = game
-        self.image = pg.Surface((TILESIZE/4, TILESIZE/4))
-        self.image.fill(GREEN)
-        self.rect = self.image.get_rect()
-        self.vel = vec(randint(-180,180),randint(-180,180))
-        self.pos = vec(x,y)
-        self.speed = 1
-        self.rect.center = self.pos
-        self.cooldown = Cooldown()
-        self.cooldown.event_time = floor(pg.time.get_ticks()/1000)
-        print("made particle")
-        print(self.rect.x)
-        print(self.rect.y)
+# class Particle(Sprite):
+#     def __init__(self,game,x,y):
+#         self.groups = game.all_sprites, game.all_particles
+#         Sprite.__init__(self, self.groups)
+#         self.game = game
+#         self.image = pg.Surface((TILESIZE/4, TILESIZE/4))
+#         self.image.fill(GREEN)
+#         self.rect = self.image.get_rect()
+#         self.vel = vec(randint(-180,180),randint(-180,180))
+#         self.pos = vec(x,y)
+#         self.speed = 1
+#         self.rect.center = self.pos
+#         self.cooldown = Cooldown()
+#         self.cooldown.event_time = floor(pg.time.get_ticks()/1000)
+#         print("made particle")
+#         print(self.rect.x)
+#         print(self.rect.y)
 
     def update(self):
         self.countdown.ticking()
@@ -245,6 +220,7 @@ class Particle(Sprite):
         self.rect.y = self.pos.y
    
 class Wall(Sprite):
+    #makes walls
     def __init__(self, game, x, y):
         self.groups = game.all_sprites, game.all_walls
         Sprite.__init__(self, self.groups)

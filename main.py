@@ -35,7 +35,7 @@ class Game:
         self.score = 0
         self.highscore = 0
     
-
+    # loads data for all sprites
     def load_data(self, map):
         self.game_dir = path.dirname(__file__)
         self.game_save_file = path.join(self.game_dir,"highscore.txt")
@@ -54,7 +54,7 @@ class Game:
         except FileExistsError:
             print("File already exists. No action taken.")
 
-        # open file and try to set high score with except set high score to zero
+        # open file and write highscore
         with open(self.game_save_file, 'r') as f:
             try:
                 self.highscore = int(f.read())
@@ -64,6 +64,7 @@ class Game:
                 print("high score is zero")
 
     def new(self):
+        #adds all the differnt things required for the game
         self.load_data('level1.txt')
         self.all_sprites = pg.sprite.Group()
         self.all_walls = pg.sprite.Group()
@@ -73,6 +74,7 @@ class Game:
         self.reset_tilemap()
 
     def reset_tilemap(self):
+        #creates a way to reset the mine by reseting the tilemap
         self.all_sprites.empty()
         self.all_walls.empty()
         self.all_mobs.empty()
@@ -80,6 +82,8 @@ class Game:
         self.all_particles.empty()
 
         print(self.map.data)
+
+        # enumerates all differnt types for tilemap
         for row, tiles in enumerate(self.map.data):
             for col, tile in enumerate(tiles):
                 if tile == '1':
@@ -102,10 +106,12 @@ class Game:
             self.draw() # this draws sprites
     
     def events(self):
+        # sets a key to reset the tilemap
         for event in pg.event.get():
             if event.type == pg.KEYDOWN and event.key == pg.K_r:
                 self.reset_tilemap()
             if event.type == pg.QUIT:
+                # makes it so that your blocks save inbetween tround oiurkjrsdklj kj ikl uil yi 
                 if self.score + self.highscore > self.highscore:
                     with open(path.join(self.game_dir, self.game_save_file), 'w') as f:
                         f.write(str(self.score + self.highscore))
@@ -126,6 +132,7 @@ class Game:
         self.screen.blit(text_surface, text_rect)
 
     def draw(self):
+        #draws differnt text on the screen
         self.screen.fill(BLUE)
         self.all_sprites.draw(self.screen)
         self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
@@ -133,11 +140,12 @@ class Game:
         self.draw_text(f"Blocks:{self.highscore + self.score} ", 24, WHITE, WIDTH/2, HEIGHT/9)
         pg.display.flip()
 
+#game woahhhhh 
 if __name__ == "__main__":
     g = Game()
 
 while g.running:
     g.new()
     g.run()
-
+#BOOM
 pg.quit()
