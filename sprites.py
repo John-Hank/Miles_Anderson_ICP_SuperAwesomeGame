@@ -64,6 +64,7 @@ class Player(Sprite):
     # gets player input
     def get_keys(self):
         #gets keys from player and such
+        
         self.vel = vec(0, 0)
         keys = pg.key.get_pressed()
         if keys[pg.K_a]:

@@ -34,6 +34,7 @@ class Game:
         self.playing = True
         self.score = 0
         self.highscore = 0
+        self.shop_open = False
     
     # loads data for all sprites
     def load_data(self, map):
@@ -66,6 +67,7 @@ class Game:
     def new(self):
         #adds all the differnt things required for the game
         self.load_data('level1.txt')
+        self.last_press = 0
         self.all_sprites = pg.sprite.Group()
         self.all_walls = pg.sprite.Group()
         self.all_mobs = pg.sprite.Group()
@@ -104,12 +106,18 @@ class Game:
             self.events() # this gets player input
             self.update() # this updates the game
             self.draw() # this draws sprites
-    
+
     def events(self):
         # sets a key to reset the tilemap
         for event in pg.event.get():
-            if event.type == pg.KEYDOWN and event.key == pg.K_r:
+            pg.time.get_ticks()
+            if pg.time.get_ticks() > 2000 + self.last_press and event.type == pg.KEYDOWN and event.key == pg.K_r:
+                self.last_press = pg.time.get_ticks()
                 self.reset_tilemap()
+            if event.type == pg.KEYDOWN and event.key == pg.K_e:
+                self.shop_open = True
+            if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:
+                self.shop_open = False
             if event.type == pg.QUIT:
                 # makes it so that your blocks save inbetween tround oiurkjrsdklj kj ikl uil yi 
                 if self.score + self.highscore > self.highscore:
@@ -120,7 +128,8 @@ class Game:
                 self.running = False
     # this block of code handles processing of changes based on input
     def update(self):
-        self.all_sprites.update()
+        if not self.shop_open:
+            self.all_sprites.update()
     # draw text on screen anywhere 
     def draw_text(self, text, size, color, x, y):
         font_name = pg.font.match_font('arial')
@@ -131,6 +140,23 @@ class Game:
         text_rect.midtop = (x,y)
         self.screen.blit(text_surface, text_rect)
 
+    def draw_shop(self):
+        panel_width = 500
+        panel_height = 400
+        panel = pg.Rect(
+            (WIDTH - panel_width) // 2,
+            (HEIGHT - panel_height) // 2,
+            panel_width,
+            panel_height
+        )
+        pg.draw.rect(self.screen, DARK_GRAY, panel)
+        pg.draw.rect(self.screen, GOLD, panel, 4)
+
+        self.draw_text("Gear Shop", 48, BLACK, WIDTH // 2, panel.top + 30)
+        self.draw_text("place hold", 32, WHITE, WIDTH // 2, panel.top + 120)
+        self.draw_text("place hold", 32, WHITE, WIDTH // 2, panel.top + 180)
+        self.draw_text("Press escape to close", 24, LIGHT_GRAY, WIDTH // 2, panel.bottom -150)
+
     def draw(self):
         #draws differnt text on the screen
         self.screen.fill(BLUE)
@@ -138,6 +164,8 @@ class Game:
         self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
         self.draw_text("Press R to reset the mine", 20, WHITE, WIDTH/2, HEIGHT/4 + 30)
         self.draw_text(f"Blocks:{self.highscore + self.score} ", 24, WHITE, WIDTH/2, HEIGHT/9)
+        if self.shop_open:
+            self.draw_shop()
         pg.display.flip()
 
 #game woahhhhh 
