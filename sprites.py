@@ -3,11 +3,12 @@ from pygame.sprite import Sprite
 from settings import *
 from utils import *
 from os import path
-from random import *
+import random
 # from main import __init__
 
 
 vec = pg.math.Vector2
+
 
 # create player class with Sprite as super Class
 
@@ -64,7 +65,7 @@ class Player(Sprite):
     # gets player input
     def get_keys(self):
         #gets keys from player and such
-        
+
         self.vel = vec(0, 0)
         keys = pg.key.get_pressed()
         if keys[pg.K_a]:
@@ -249,4 +250,21 @@ class Block(Sprite):
         self.pos = vec(x,y) * TILESIZE
         self.rect.center = self.pos
 
-    # new object type Wall that is green
+class Ore(Sprite):
+    def __init__(self, game, x, y,):
+        e=0
+        e = random.randint(1,2)
+        print(e)
+        if e == 2:
+
+            self.groups = game.all_sprites, game.all_blocks
+            Sprite.__init__(self, self.groups)
+            self.game = game
+            self.spritesheet = Spritesheet(path.join(self.game.img_dir, "no.png"))
+            self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
+            self.image.set_colorkey(BLACK)
+            self.rect = self.image.get_rect()
+            self.rect = self.image.get_rect()
+            self.vel = vec(0,0) 
+            self.pos = vec(x,y) * TILESIZE
+            self.rect.center = self.pos    

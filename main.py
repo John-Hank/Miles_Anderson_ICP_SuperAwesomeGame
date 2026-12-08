@@ -18,7 +18,6 @@ from os import path
 from settings import *
 from sprites import *
 from utils import *
-from random import *
 
 
 # the game class a blueprint for the whole game...
@@ -68,6 +67,7 @@ class Game:
         #adds all the differnt things required for the game
         self.load_data('level1.txt')
         self.last_press = 0
+        self.all_Ore = pg.sprite.Group()
         self.all_sprites = pg.sprite.Group()
         self.all_walls = pg.sprite.Group()
         self.all_mobs = pg.sprite.Group()
@@ -82,7 +82,7 @@ class Game:
         self.all_mobs.empty()
         self.all_blocks.empty()
         self.all_particles.empty()
-
+        self.all_blocks.empty()
         print(self.map.data)
 
         # enumerates all differnt types for tilemap
@@ -94,6 +94,8 @@ class Game:
                     Mob(self, col, row)
                 if tile == 'C':
                     Block(self, col, row)
+                if tile == "T":
+                    Ore(self,col,row)
         for row, tiles in enumerate(self.map.data):
             for col, tile in enumerate(tiles):
                 if tile == 'P':
