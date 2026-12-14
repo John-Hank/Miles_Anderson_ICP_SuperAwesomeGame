@@ -123,8 +123,10 @@ class Player(Sprite):
         self.pos += self.vel + 0.5 * self.acc
         hits = pg.sprite.spritecollide(self, self.game.all_blocks, True)
         if hits:
-            self.blocks += 1
-            self.game.score += 1
+            for item in hits:
+                self.blocks += 1
+                self.game.ore_counts[item.item_type] += 1
+                self.game.score += self.game.ore_points[item.item_type]
             self.game.pickup_snd.play()
  
 
@@ -238,6 +240,7 @@ class Wall(Sprite):
 class Block(Sprite):
     def __init__(self, game, x, y):
         self.groups = game.all_sprites, game.all_blocks
+        self.item_type = "stone"
         Sprite.__init__(self, self.groups)
         self.game = game
         self.spritesheet = Spritesheet(path.join(self.game.img_dir, "block.png"))
@@ -252,19 +255,33 @@ class Block(Sprite):
 
 class Ore(Sprite):
     def __init__(self, game, x, y,):
-        e=0
-        e = random.randint(1,2)
-        print(e)
-        if e == 2:
-
+        ore_generator=0
+        ore_generator = random.randint(1,10)
+        print(ore_generator)
+        if ore_generator == 10:
+            self.item_type = "coal"
             self.groups = game.all_sprites, game.all_blocks
             Sprite.__init__(self, self.groups)
             self.game = game
-            self.spritesheet = Spritesheet(path.join(self.game.img_dir, "no.png"))
+            self.spritesheet = Spritesheet(path.join(self.game.img_dir, "coal.png"))
             self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
             self.image.set_colorkey(BLACK)
             self.rect = self.image.get_rect()
             self.rect = self.image.get_rect()
             self.vel = vec(0,0) 
             self.pos = vec(x,y) * TILESIZE
-            self.rect.center = self.pos    
+            self.rect.center = self.pos   
+        if ore_generator <= 9:
+            self.item_type = "stone" #originally was block
+            self.groups = game.all_sprites, game.all_blocks
+            Sprite.__init__(self, self.groups)
+            self.game = game
+            self.spritesheet = Spritesheet(path.join(self.game.img_dir, "block.png"))
+            self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
+            self.image.set_colorkey(BLACK)
+            self.rect = self.image.get_rect()
+            # self.image.fill(GOLD)
+            self.rect = self.image.get_rect()
+            self.vel = vec(0,0) 
+            self.pos = vec(x,y) * TILESIZE
+            self.rect.center = self.pos

@@ -34,6 +34,8 @@ class Game:
         self.score = 0
         self.highscore = 0
         self.shop_open = False
+        self.ore_points = {"stone": 1, "coal": 1}
+        self.ore_counts = {ore_type: 0 for ore_type in self.ore_points}
     
     # loads data for all sprites
     def load_data(self, map):
@@ -47,22 +49,17 @@ class Game:
         self.map = Map(path.join(self.game_dir, map))
 
         # want to see if file exists and create if not
-        try:
-            with open(self.game_save_file, 'x', encoding="utf-8") as file:
-                file.write("Hello, World!")
-            print("File created successfully.")
-        except FileExistsError:
-            print("File already exists. No action taken.")
+        if path.exists(self.game_save_file):
+            with open(self.game_save_file, "r", encoding="utf-8") as file:
+                saved_data = file.read().splitlines()
 
-        # open file and write highscore
-        with open(self.game_save_file, 'r') as f:
-            try:
-                self.highscore = int(f.read())
-                print('high score set')
-            except:
-                self.highscore = 0
-                print("high score is zero")
-
+            if saved_data:
+                self.highscore = int(saved_data[0])
+            if len(saved_data) > 1:
+                self.ore_counts["stone"] = int(saved_data[1])
+            if len(saved_data) > 2:
+                self.ore_counts["coal"] = int(saved_data[2])
+       
     def new(self):
         #adds all the differnt things required for the game
         self.load_data('level1.txt')
@@ -122,9 +119,10 @@ class Game:
                 self.shop_open = False
             if event.type == pg.QUIT:
                 # makes it so that your blocks save inbetween tround oiurkjrsdklj kj ikl uil yi 
-                if self.score + self.highscore > self.highscore:
-                    with open(path.join(self.game_dir, self.game_save_file), 'w') as f:
-                        f.write(str(self.score + self.highscore))
+                with open(self.game_save_file, "w", encoding="utf-8") as file:
+                    file.write(f"{self.highscore + self.score}\n")
+                    file.write(f"{self.ore_counts['stone']}\n")
+                    file.write(f"{self.ore_counts['coal']}\n")
                 if self.playing:
                     self.playing = False
                 self.running = False
@@ -163,9 +161,16 @@ class Game:
         #draws differnt text on the screen
         self.screen.fill(BLUE)
         self.all_sprites.draw(self.screen)
-        self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
+        # self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
         self.draw_text("Press R to reset the mine", 20, WHITE, WIDTH/2, HEIGHT/4 + 30)
-        self.draw_text(f"Blocks:{self.highscore + self.score} ", 24, WHITE, WIDTH/2, HEIGHT/9)
+        total_blocks = sum(self.ore_counts.values())
+        self.draw_text(f"Blocks: {total_blocks}", 24, WHITE, WIDTH // 2, HEIGHT/9)
+        for index, (ore_type, count) in enumerate(self.ore_counts.items()):
+            points = self.ore_points[ore_type]
+            self.draw_text(
+                f"{ore_type.title()}: {count}",
+                20, WHITE, WIDTH/2, HEIGHT/9 + 30 * (index + 1)
+            )
         if self.shop_open:
             self.draw_shop()
         pg.display.flip()
