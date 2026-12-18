@@ -34,8 +34,9 @@ class Game:
         self.score = 0
         self.highscore = 0
         self.shop_open = False
-        self.ore_points = {"stone": 1, "coal": 1}
+        self.ore_points = {"stone": 1, "coal": 1, "copper" : 1, 'amethyst':1}
         self.ore_counts = {ore_type: 0 for ore_type in self.ore_points}
+        
     
     # loads data for all sprites
     def load_data(self, map):
@@ -59,6 +60,11 @@ class Game:
                 self.ore_counts["stone"] = int(saved_data[1])
             if len(saved_data) > 2:
                 self.ore_counts["coal"] = int(saved_data[2])
+            if len(saved_data) > 3:
+                self.ore_counts["copper"] = int(saved_data[3])
+            if len(saved_data) > 4:
+                self.ore_counts["amethyst"] = int(saved_data[4])
+                
        
     def new(self):
         #adds all the differnt things required for the game
@@ -101,7 +107,7 @@ class Game:
     def run(self):
         while self.running:
             # sets the delta time property and runs the tick function at FPS/1000
-            self.dt = self.clock.tick(FPS) / 1000
+            self.dt = self.clock.tick(SPEED) / 1000
             self.events() # this gets player input
             self.update() # this updates the game
             self.draw() # this draws sprites
@@ -123,9 +129,22 @@ class Game:
                     file.write(f"{self.highscore + self.score}\n")
                     file.write(f"{self.ore_counts['stone']}\n")
                     file.write(f"{self.ore_counts['coal']}\n")
+                    file.write(f"{self.ore_counts['copper']}\n ")
+                    file.write(f"{self.ore_counts['amethyst']}\n ")
                 if self.playing:
                     self.playing = False
                 self.running = False
+            if (
+                self.shop_open
+                and event.type == pg.MOUSEBUTTONDOWN
+                and event.button == 1
+            ):  
+                button_rect = pg.Rect(312, 289, 400, 55)
+                if button_rect.collidepoint(event.pos) and self.ore_counts['coal'] >= 200:
+                    luck_gear = True
+                    
+                    self.ore_counts['coal'] = self.ore_counts['coal'] - 200
+                    print("Clicked the first shop item") 
     # this block of code handles processing of changes based on input
     def update(self):
         if not self.shop_open:
@@ -153,8 +172,8 @@ class Game:
         pg.draw.rect(self.screen, GOLD, panel, 4)
 
         self.draw_text("Gear Shop", 48, BLACK, WIDTH // 2, panel.top + 30)
-        self.draw_text("place hold", 32, WHITE, WIDTH // 2, panel.top + 120)
-        self.draw_text("place hold", 32, WHITE, WIDTH // 2, panel.top + 180)
+        self.draw_text("Basic luck gear (200 coal, x1.5 luck)", 32, WHITE, WIDTH // 2, panel.top + 120)
+        # self.draw_text("Advanced luck gear", 32, WHITE, WIDTH // 2, panel.top + 180)
         self.draw_text("Press escape to close", 24, LIGHT_GRAY, WIDTH // 2, panel.bottom -150)
 
     def draw(self):

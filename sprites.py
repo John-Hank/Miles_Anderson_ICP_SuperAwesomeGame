@@ -256,9 +256,35 @@ class Block(Sprite):
 class Ore(Sprite):
     def __init__(self, game, x, y,):
         ore_generator=0
-        ore_generator = random.randint(1,10)
+        ore_generator = random.randint(1,1000)
         print(ore_generator)
-        if ore_generator == 10:
+        if 111 == ore_generator:
+            self.item_type = "amethyst"
+            self.groups = game.all_sprites, game.all_blocks
+            Sprite.__init__(self, self.groups)
+            self.game = game
+            self.spritesheet = Spritesheet(path.join(self.game.img_dir, "amethyst.png"))
+            self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
+            self.image.set_colorkey(BLACK)
+            self.rect = self.image.get_rect()
+            self.rect = self.image.get_rect()
+            self.vel = vec(0,0) 
+            self.pos = vec(x,y) * TILESIZE
+            self.rect.center = self.pos        
+        elif  110 >= ore_generator >= 101:
+            self.item_type = "copper"
+            self.groups = game.all_sprites, game.all_blocks
+            Sprite.__init__(self, self.groups)
+            self.game = game
+            self.spritesheet = Spritesheet(path.join(self.game.img_dir, "copper.png"))
+            self.image = self.spritesheet.get_image(0,0,TILESIZE, TILESIZE)
+            self.image.set_colorkey(BLACK)
+            self.rect = self.image.get_rect()
+            self.rect = self.image.get_rect()
+            self.vel = vec(0,0) 
+            self.pos = vec(x,y) * TILESIZE
+            self.rect.center = self.pos              
+        elif 100 >= ore_generator >= 1:
             self.item_type = "coal"
             self.groups = game.all_sprites, game.all_blocks
             Sprite.__init__(self, self.groups)
@@ -271,7 +297,7 @@ class Ore(Sprite):
             self.vel = vec(0,0) 
             self.pos = vec(x,y) * TILESIZE
             self.rect.center = self.pos   
-        if ore_generator <= 9:
+        else:
             self.item_type = "stone" #originally was block
             self.groups = game.all_sprites, game.all_blocks
             Sprite.__init__(self, self.groups)
@@ -284,4 +310,4 @@ class Ore(Sprite):
             self.rect = self.image.get_rect()
             self.vel = vec(0,0) 
             self.pos = vec(x,y) * TILESIZE
-            self.rect.center = self.pos
+            self.rect.center = self.pos    
