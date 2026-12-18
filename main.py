@@ -182,7 +182,7 @@ class Game:
         self.screen.fill(BLUE)
         self.all_sprites.draw(self.screen)
         # self.draw_text("Frames per second: " + str(floor(1/self.dt) ), 24, WHITE, WIDTH/2, HEIGHT/4)
-        self.draw_text("Press R to reset the mine", 20, WHITE, WIDTH/2, HEIGHT/4 + 30)
+        self.draw_text("Press R to reset the mine and E to open gear shop", 20, WHITE, WIDTH/2, HEIGHT/4 + 30)
         total_blocks = sum(self.ore_counts.values())
         self.draw_text(f"Blocks: {total_blocks}", 24, WHITE, WIDTH // 2, HEIGHT/9)
         for index, (ore_type, count) in enumerate(self.ore_counts.items()):
