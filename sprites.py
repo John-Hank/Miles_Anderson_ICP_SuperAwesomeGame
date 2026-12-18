@@ -106,7 +106,7 @@ class Player(Sprite):
                 self.rect = self.image.get_rect()
                 self.rect.bottom = bottom
 
-        
+        #unused animation script
     def update(self):
         self.animate()
         self.acc = vec(0,0)
@@ -118,7 +118,7 @@ class Player(Sprite):
 
 
 
-
+        # sprite collide function
         self.rect.center = self.pos
         self.pos += self.vel + 0.5 * self.acc
         hits = pg.sprite.spritecollide(self, self.game.all_blocks, True)
@@ -135,7 +135,7 @@ class Player(Sprite):
         self.hit_rect.centery = self.pos.y
         collide_with_walls(self, self.game.all_walls, 'y')
         self.rect.center = self.hit_rect.center
-
+# unused mob class
 class Mob(Sprite):
     def __init__(self, game, x, y):
         self.groups = game.all_sprites, game.all_mobs
@@ -185,7 +185,7 @@ class Mob(Sprite):
         if direction.length() > 0:
             direction = direction.normalize()
         self.vel = direction
-    
+    # collide with walls and an unfinished camera follow
     def update(self):
         self.animate()
         self.follow(self.game.player)
@@ -213,7 +213,7 @@ class Mob(Sprite):
 #         print("made particle")
 #         print(self.rect.x)
 #         print(self.rect.y)
-
+        # updates things in the game such as position
     def update(self):
         self.countdown.ticking()
         self.pos += self.vel * self.speed * self.game.dt
@@ -252,7 +252,7 @@ class Block(Sprite):
         self.vel = vec(0,0) 
         self.pos = vec(x,y) * TILESIZE
         self.rect.center = self.pos
-
+# system for making new ore and generating ores
 class Ore(Sprite):
     def __init__(self, game, x, y,):
         ore_generator=0

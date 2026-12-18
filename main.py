@@ -10,8 +10,9 @@
 
 # GOALS: mining game, you upgrade gears and finish index of ores
 # RULES: mine forever
-# FEEDBACK rare ores and sounds and shaking of screen
-# FREEDOM: mining and upgrading pickaxe
+# FEEDBACK sounds for collecting ores
+# FREEDOM: mining and upgrading gears
+# help from CS50 and Copilot in understanding concepts and giving examples of code
 
 import pygame as pg
 from os import path
@@ -64,7 +65,7 @@ class Game:
                 self.ore_counts["copper"] = int(saved_data[3])
             if len(saved_data) > 4:
                 self.ore_counts["amethyst"] = int(saved_data[4])
-                
+                #used to save ore counts between runs
        
     def new(self):
         #adds all the differnt things required for the game
@@ -158,7 +159,7 @@ class Game:
         text_rect = text_surface.get_rect()
         text_rect.midtop = (x,y)
         self.screen.blit(text_surface, text_rect)
-
+    #function to draw shop
     def draw_shop(self):
         panel_width = 500
         panel_height = 400
